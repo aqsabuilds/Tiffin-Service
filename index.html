@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Home-style tiffin service. See the weekly menu and place your order.">
+  <meta name="theme-color" content="#9a3412">
+  <title>Ghar Ka Dabba | Home Tiffin Service</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍱</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>🍱 Ghar Ka Dabba</h1>
+    <p>Fresh home-style vegetarian tiffin, Monday to Saturday.</p>
+    <a class="btn btn-white" href="#order">Order Now</a>
+  </header>
+
+  <main>
+    <section>
+      <h2>Weekly Menu</h2>
+      <p class="hint" id="price-line"></p>
+      <div class="menu-grid" id="menu-list"></div>
+    </section>
+
+    <section class="panel" id="order">
+      <h2>Place Your Order</h2>
+      <button type="button" class="btn btn-light" id="repeat-button" hidden>↻ Repeat last order</button>
+
+      <form id="order-form" novalidate>
+        <label for="name">Your Name</label>
+        <input type="text" id="name" autocomplete="name" maxlength="50">
+
+        <label for="phone">Phone (10 digits)</label>
+        <input type="tel" id="phone" autocomplete="tel" inputmode="numeric" maxlength="10">
+
+        <label for="address">Delivery Address</label>
+        <textarea id="address" rows="2" maxlength="200"></textarea>
+
+        <label for="meal">Meal</label>
+        <select id="meal">
+          <option value="Lunch">Lunch</option>
+          <option value="Dinner">Dinner</option>
+          <option value="Lunch and Dinner">Lunch and Dinner</option>
+        </select>
+
+        <fieldset>
+          <legend>Days</legend>
+          <div class="days" id="day-list"></div>
+        </fieldset>
+
+        <label for="quantity">Tiffins per meal (1 to 10)</label>
+        <input type="number" id="quantity" min="1" max="10" value="1">
+
+        <label for="note">Note (optional)</label>
+        <input type="text" id="note" maxlength="100" placeholder="e.g. less spicy">
+
+        <p class="total">Total: <strong id="total">₹0</strong></p>
+        <p class="error" id="error" role="alert"></p>
+        <button type="submit" class="btn btn-order">Place Order</button>
+        <p class="hint">Demo page: the order is shown on screen and is not sent to the shop.</p>
+      </form>
+
+      <!-- Order summary, shown after placing an order -->
+      <div id="confirmation" role="status" hidden>
+        <h3>Order Summary</h3>
+        <p id="summary"></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <button type="button" class="btn btn-light" id="admin-button" aria-expanded="false">Admin: edit menu</button>
+      <form id="admin-form" hidden>
+        <p class="hint">Demo admin view. Changes are saved only in this browser.</p>
+        <div id="admin-fields"></div>
+        <button type="submit" class="btn">Save Menu</button>
+        <button type="button" class="btn btn-light" id="reset-button">Reset Menu</button>
+        <p class="hint" id="admin-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
